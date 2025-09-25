@@ -1,9 +1,18 @@
-import React from 'react';
+import React, { use } from 'react';
+import Country from '../Country/Country';
+import './countries.css'
 
-const Countries = () => {
+const Countries = ({ countriesPromise }) => {
+    const countriesData = use(countriesPromise);
+    const countries = countriesData.countries; // all countries information showing
     return (
         <div>
-            <h2>In the countries</h2>
+            <h2>In the countries : {countries.length}</h2>
+            <div className='countries'>
+                {
+                    countries.map(country => <Country key={country.ccn3.ccn3} country={country} ></Country>)
+                }
+            </div>
         </div>
     );
 };
